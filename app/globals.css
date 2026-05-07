@@ -1,0 +1,112 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0c0b09;
+  color: #f0ece4;
+  overflow-x: hidden;
+  font-family: 'Montserrat', sans-serif;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.font-display {
+  font-family: 'Cormorant Garamond', serif;
+}
+
+.font-sans-custom {
+  font-family: 'Montserrat', sans-serif;
+}
+
+/* Gold gradient text */
+.gold-text {
+  background: linear-gradient(135deg, #b8952a 0%, #f0d060 40%, #e8c84a 60%, #b8952a 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Animated gold shimmer */
+.gold-shimmer {
+  background: linear-gradient(90deg, #b8952a 0%, #f0d060 30%, #ffffff 50%, #f0d060 70%, #b8952a 100%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: shimmer 4s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 100% 0; }
+  100% { background-position: -100% 0; }
+}
+
+/* Watch glow */
+.watch-glow {
+  filter: drop-shadow(0 0 40px rgba(201, 168, 76, 0.25)) drop-shadow(0 0 80px rgba(201, 168, 76, 0.1));
+}
+
+/* Thin gold border */
+.border-gold {
+  border-color: rgba(201, 168, 76, 0.3);
+}
+
+/* Line separator */
+.gold-line {
+  background: linear-gradient(90deg, transparent, #C9A84C, transparent);
+  height: 1px;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-track { background: #0c0b09; }
+::-webkit-scrollbar-thumb { background: #C9A84C; border-radius: 2px; }
+
+/* Entrance animations — start visible, animate transform only (no opacity) */
+@keyframes slideUp {
+  from { transform: translateY(20px); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+  from { transform: scale(0.97); }
+  to   { transform: scale(1); }
+}
+
+.anim-fade-up {
+  animation: slideUp 0.7s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+.anim-fade-in {
+  animation: scaleIn 0.9s cubic-bezier(0.25, 0.1, 0.25, 1) both;
+}
+.delay-1 { animation-delay: 0.08s; }
+.delay-2 { animation-delay: 0.18s; }
+.delay-3 { animation-delay: 0.3s; }
+.delay-4 { animation-delay: 0.42s; }
+.delay-5 { animation-delay: 0.55s; }
+.delay-6 { animation-delay: 0.7s; }
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
